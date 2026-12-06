@@ -1,0 +1,696 @@
+:root {
+    --navy: #17243a;
+    --slate: #24344d;
+    --ivory: #f8f7f3;
+    --white: #fff;
+    --gold: #c5a46d;
+    --blue: #e9eff7;
+    --gray: #586678;
+    --line: #dde1e5;
+    --side: 236px;
+    color-scheme: light
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--navy);
+    font: 14px/1.5 "Segoe UI",Arial,sans-serif
+}
+
+button,input,select {
+    font: inherit
+}
+
+button,a,input,select {
+    outline-offset: 3px
+}
+
+button {
+    cursor: pointer
+}
+
+a {
+    color: #304e73;
+    text-decoration: none;
+    font-weight: 600
+}
+
+a:hover {
+    text-decoration: underline
+}
+
+h1,h2,h3,p {
+    margin: 0
+}
+
+h1,h2,h3 {
+    line-height: 1.2
+}
+
+h1 {
+    font: 500 clamp(27px,3vw,37px)/1.2 Georgia,serif;
+    letter-spacing: -.035em
+}
+
+h2 {
+    font: 500 23px/1.2 Georgia,serif;
+    letter-spacing: -.025em
+}
+
+small {
+    font-size: 11px
+}
+
+button {
+    border: 0;
+    background: none;
+    color: inherit
+}
+
+i {
+    font: 16px "Segoe MDL2 Assets";
+    font-style: normal
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--side);
+    background: var(--navy);
+    color: #f4f6fa;
+    display: flex;
+    flex-direction: column;
+    z-index: 4;
+    overflow: auto
+}
+
+.wordmark {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: 22px/1.05 Georgia,serif;
+    letter-spacing: -.03em
+}
+
+.sidebar .wordmark {
+    min-height: 82px;
+    padding: 18px 23px;
+    border-bottom: 1px solid #334056
+}
+
+.wordmark img {
+    width: 39px;
+    height: 44px
+}
+
+.sidebar nav {
+    padding: 5px 13px 20px
+}
+
+.sidebar nav small {
+    display: block;
+    text-transform: uppercase;
+    color: #adb8ca;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    margin: 24px 12px 9px
+}
+
+.sidebar a,.sidefoot button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 10px 12px;
+    color: #e0e5eb;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 4px
+}
+
+.sidebar a:hover,.sidefoot button:hover {
+    background: #24344d;
+    text-decoration: none
+}
+
+.sidebar a[aria-current] {
+    background: #30415a;
+    box-shadow: inset 3px 0 var(--gold);
+    color: #fff
+}
+
+.sidebar a[aria-current] i {
+    color: #e4c58f
+}
+
+.sidefoot {
+    margin-top: auto;
+    border-top: 1px solid #334056;
+    padding: 12px
+}
+
+.canvas {
+    margin-left: var(--side)
+}
+
+header {
+    height: 65px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    padding: 0 clamp(16px,3vw,44px);
+    gap: 14px
+}
+
+.crumb {
+    color: var(--gray);
+    font-size: 12px
+}
+
+.crumb b {
+    padding: 0 8px;
+    color: #a1a8b2
+}
+
+.headtools {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 14px
+}
+
+.iconbtn {
+    padding: 7px;
+    line-height: 1
+}
+
+.searchBtn {
+    font-size: 12px;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    gap: 9px
+}
+
+kbd {
+    font: 10px "Segoe UI";
+    border: 1px solid var(--line);
+    padding: 1px 4px;
+    border-radius: 3px
+}
+
+.avatar,.initial {
+    display: inline-grid;
+    place-items: center;
+    background: var(--blue);
+    color: #304563;
+    font-weight: 650;
+    border-radius: 50%
+}
+
+.avatar {
+    width: 33px;
+    height: 33px
+}
+
+.canvas main {
+    max-width: 1580px;
+    margin: auto;
+    padding: 30px clamp(16px,3vw,44px) 50px
+}
+
+.pagetop,.bar,.sectionHead,.actions,.filters,.person {
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+.pagetop,.bar {
+    justify-content: space-between
+}
+
+.pagetop {
+    margin-bottom: 24px
+}
+
+.pagetop small,.entry small,.inscription span {
+    display: block;
+    color: #6b5737;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 5px
+}
+
+.date {
+    color: var(--gray);
+    font-size: 12px
+}
+
+.compact {
+    --side: 70px
+}
+
+.compact .sidebar span,.compact nav small {
+    display: none
+}
+
+.compact .sidebar .wordmark {
+    padding: 16px
+}
+
+.compact .sidebar a {
+    justify-content: center;
+    padding: 13px 0
+}
+
+.compact .sidebar nav {
+    padding: 15px 8px
+}
+
+.compact .sidefoot {
+    padding: 12px 7px
+}
+
+section,.metrics,.tiles {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 5px
+}
+
+section {
+    padding: 22px;
+    margin-bottom: 18px;
+    min-width: 0
+}
+
+.sectionHead {
+    margin-bottom: 17px
+}
+
+.sectionHead p,.caption,.entry p,.empty {
+    color: var(--gray);
+    font-size: 13px
+}
+
+.sectionHead p {
+    margin-top: 4px
+}
+
+.empty {
+    padding: 18px 0
+}
+
+.primary,.secondary,.danger {
+    padding: 9px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background .15s
+}
+
+.primary {
+    background: var(--navy);
+    color: white
+}
+
+.primary:hover {
+    background: #354965
+}
+
+.secondary {
+    border: 1px solid var(--line);
+    background: white
+}
+
+.danger {
+    background: #f7ece8;
+    color: #80382b
+}
+
+.textbtn {
+    color: #385579;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 4px
+}
+
+.actions,.filters {
+    flex-wrap: wrap;
+    margin-bottom: 15px
+}
+
+.bar {
+    flex-wrap: wrap;
+    margin-bottom: 17px
+}
+
+.bar .sectionHead {
+    margin: 0
+}
+
+.fields {
+    display: grid;
+    gap: 14px;
+    margin: 16px 0
+}
+
+.fields button {
+    justify-self: start
+}
+
+label {
+    display: grid;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #3e4c60
+}
+
+input,select {
+    padding: 9px 11px;
+    border: 1px solid #b9c2ce;
+    border-radius: 4px;
+    color: var(--navy);
+    background: white;
+    min-width: 0;
+    max-width: 100%
+}
+
+dialog {
+    border: 1px solid var(--line);
+    width: min(480px,94vw);
+    max-height: 88vh;
+    padding: 26px;
+    color: var(--navy);
+    border-radius: 7px
+}
+
+dialog::backdrop {
+    background: #12213970
+}
+
+dialog h2 {
+    padding-right: 24px;
+    margin-bottom: 16px
+}
+
+.close {
+    float: right;
+    font-size: 24px;
+    line-height: 1
+}
+
+.scroll {
+    overflow: auto
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+    font-size: 13px
+}
+
+th {
+    background: #f3f5f7;
+    color: #4e6074;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap
+}
+
+td,th {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line)
+}
+
+tbody tr:hover {
+    background: #fafbfc
+}
+
+.initial {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+    flex: none
+}
+
+.person {
+    font-weight: 600
+}
+
+.tag {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 11px;
+    border-radius: 3px;
+    background: var(--blue);
+    color: #385372
+}
+
+.tag.ok {
+    background: #e3eee8;
+    color: #355742
+}
+
+.tag.warn {
+    background: #f4eada;
+    color: #755627
+}
+
+.sheet {
+    padding: 15px;
+    border-top: 3px solid var(--gold)
+}
+
+.sheet h3 {
+    font: 27px Georgia;
+    margin: 12px 0
+}
+
+.sheet table {
+    margin: 14px 0
+}
+
+#toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: var(--navy);
+    color: white;
+    border-left: 4px solid var(--gold);
+    padding: 14px 20px;
+    z-index: 10
+}
+
+#toast.error {
+    background: #783f36
+}
+
+#matches a {
+    display: block;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line)
+}
+
+pre {
+    white-space: pre-wrap
+}
+
+.login {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 30px
+}
+
+.loginFrame {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    width: min(970px,100%);
+    min-height: 490px;
+    background: white;
+    border: 1px solid var(--line)
+}
+
+.frontispiece,.entry {
+    border: 0;
+    border-radius: 0;
+    margin: 0
+}
+
+.frontispiece {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+    padding: 34px;
+    color: white
+}
+
+.inscription {
+    margin-top: 52px;
+    position: relative;
+    z-index: 1
+}
+
+.inscription span {
+    color: #d6bd91
+}
+
+.inscription h1 {
+    font-size: clamp(34px,4vw,51px)
+}
+
+.campus {
+    width: 100%;
+    position: absolute;
+    bottom: 20px;
+    left: 0
+}
+
+.entry {
+    padding: clamp(25px,4vw,60px);
+    align-content: center
+}
+
+.entry h2 {
+    font-size: 32px
+}
+
+.entry p {
+    margin: 9px 0 24px
+}
+
+.entry form {
+    display: grid;
+    gap: 16px
+}
+
+.entry button {
+    margin-top: 6px
+}
+
+@media(max-width: 800px) {
+    .sidebar {
+        transform:translateX(-100%);
+        width: 220px;
+        top: 60px
+    }
+
+    .mobileopen .sidebar {
+        transform: none;
+        box-shadow: 12px 8px 28px #16243a33
+    }
+
+    .canvas {
+        margin: 0
+    }
+
+    header {
+        height: 60px
+    }
+
+    .searchBtn kbd,.date {
+        display: none
+    }
+
+    .canvas main {
+        padding-top: 20px
+    }
+
+    .crumb {
+        font-size: 11px
+    }
+
+    .headtools {
+        gap: 7px
+    }
+
+    .loginFrame {
+        grid-template-columns: 1fr
+    }
+
+    .frontispiece {
+        min-height: 180px;
+        padding: 20px
+    }
+
+    .inscription {
+        margin-top: 18px
+    }
+
+    .inscription h1 {
+        font-size: 27px
+    }
+
+    .inscription br {
+        display: none
+    }
+
+    .campus {
+        width: 45%;
+        left: auto;
+        right: 0
+    }
+
+    .login {
+        padding: 14px
+    }
+
+    .compact .sidebar span,.compact nav small {
+        display: block
+    }
+
+    .compact .sidebar a {
+        justify-content: start;
+        gap: 10px
+    }
+
+    .bar {
+        align-items: start
+    }
+
+    section {
+        padding: 16px
+    }
+}
+
+.password-field {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 5px 0
+}
+
+.password-field label {
+    grid-column: 1/-1
+}
+
+.password-field input {
+    border-radius: 4px 0 0 4px
+}
+
+.password-field input::-ms-reveal {
+    display: none
+}
+
+.password-field button {
+    margin: 0;
+    align-self: stretch;
+    justify-self: stretch;
+    min-width: 58px;
+    padding: 6px 10px;
+    border: 1px solid #b9c2ce;
+    border-left: 0;
+    border-radius: 0 4px 4px 0;
+    background: var(--blue);
+    font-size: 12px;
+    font-weight: 600
+}

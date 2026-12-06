@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Schoolhouse • School management</title>
+        <link rel="icon" href="/static/images/crest.svg">
+        <link rel="stylesheet" href="/static/css/style.css">
+        <link rel="stylesheet" href="/static/css/modules.css">
+        <script type="module" src="/static/js/main.js"></script>
+    </head>
+    <body>
+        <div id="state" hidden>{{data}}</div>
+        <aside class="sidebar">
+            <div class="wordmark">
+                <img src="/static/images/crest.svg" alt="">
+                <span id="school"></span>
+            </div>
+            <nav id="nav" aria-label="Main navigation"></nav>
+            <div class="sidefoot">
+                <form method="post">
+                    <input type="hidden" name="action" value="logout">
+                    <button>
+                        <i></i>
+                        <span>Sign out</span>
+                    </button>
+                </form>
+            </div>
+        </aside>
+        <div class="canvas">
+            <header>
+                <button class="iconbtn" id="toggle" aria-label="Toggle navigation">
+                    <i></i>
+                </button>
+                <div class="crumb">
+                    Workspace <b>/</b>
+                    <span id="crumb"></span>
+                </div>
+                <div class="headtools">
+                    <button id="searchOpen" class="searchBtn">
+                        <i></i> Search <kbd>Ctrl K</kbd>
+                    </button>
+                    <button class="iconbtn" id="bell" aria-label="Notifications">
+                        <i></i>
+                    </button>
+                    <button id="account" class="avatar" aria-label="Account menu"></button>
+                </div>
+            </header>
+            <main>
+                <div class="pagetop">
+                    <div>
+                        <small id="eyebrow"></small>
+                        <h1 id="title"></h1>
+                    </div>
+                    <span class="date" id="date"></span>
+                </div>
+                {{module}}
+            </main>
+        </div>
+        <dialog id="dialog">
+            <button class="close" aria-label="Close">×</button>
+            <div id="dialogBody"></div>
+        </dialog>
+        <div id="toast" role="status" hidden></div>
+    </body>
+</html>

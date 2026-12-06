@@ -1,0 +1,313 @@
+.metrics,.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(100px,1fr));
+    margin-bottom: 18px;
+    overflow: hidden
+}
+
+.metrics article,.tiles>div {
+    padding: 18px;
+    border-right: 1px solid var(--line)
+}
+
+.metrics article:last-child,.tiles>div:last-child {
+    border: 0
+}
+
+.metrics article:first-child {
+    background: var(--slate);
+    color: white
+}
+
+.metrics small,.tiles small {
+    font-size: 12px;
+    font-weight: 600
+}
+
+.metrics strong,.tiles strong {
+    display: block;
+    font: 500 32px/1.25 Georgia,serif;
+    font-variant-numeric: tabular-nums;
+    margin: 6px 0
+}
+
+.metrics article span {
+    font-size: 11px;
+    color: var(--gray)
+}
+
+.metrics article:first-child span {
+    color: #cbd4de
+}
+
+.duo {
+    display: grid;
+    grid-template-columns: minmax(0,1.6fr) minmax(260px,1fr);
+    gap: 18px
+}
+
+.chart {
+    width: 100%;
+    max-height: 250px
+}
+
+.chart text {
+    font: 11px "Segoe UI",sans-serif;
+    fill: #526073
+}
+
+.gridline {
+    fill: none;
+    stroke: #dce3ea;
+    stroke-dasharray: 3 4
+}
+
+.blueBar {
+    fill: #344e70
+}
+
+.goldBar {
+    fill: #b69a66
+}
+
+.legend {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    font-size: 11px;
+    color: var(--gray)
+}
+
+.legend span:before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #344e70;
+    margin-right: 5px
+}
+
+.legend span+span:before {
+    background: #b69a66
+}
+
+.event,.activity,.enroll,.day,.lesson {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line)
+}
+
+.event time {
+    background: var(--blue);
+    color: #324c70;
+    padding: 6px 8px;
+    font-size: 12px;
+    white-space: nowrap
+}
+
+.event small,.lesson small {
+    display: block;
+    color: var(--gray);
+    margin-top: 2px
+}
+
+.enroll span {
+    min-width: 27%
+}
+
+.enroll progress {
+    height: 8px;
+    flex: 1;
+    accent-color: #506985
+}
+
+.activity small {
+    min-width: 48px;
+    color: var(--gray)
+}
+
+.activity p {
+    font-size: 12px;
+    color: var(--gray)
+}
+
+.day {
+    align-items: start
+}
+
+.day>strong {
+    width: 48px;
+    padding: 5px;
+    color: #56677b;
+    font-size: 11px
+}
+
+.day>div {
+    flex: 1
+}
+
+.day p {
+    color: var(--gray);
+    font-size: 12px
+}
+
+.lesson {
+    border: 0;
+    background: #eef2f7;
+    border-left: 3px solid var(--gold);
+    padding: 9px 12px;
+    margin-bottom: 4px
+}
+
+.lesson b {
+    font-size: 12px
+}
+
+.lesson button {
+    margin-left: auto
+}
+
+.filters {
+    padding: 14px 0;
+    border-block:1px solid var(--line)}
+
+#att .tiles {
+    margin-top: 14px
+}
+
+#att h2 {
+    margin: 18px 0 10px
+}
+
+#tools .fields {
+    max-width: 400px
+}
+
+#week {
+    margin-top: 18px
+}
+
+.tiles {
+    background: #eff3f7
+}
+
+.caption {
+    font-size: 12px
+}
+
+.sheet strong {
+    display: block;
+    margin-top: 14px
+}
+
+@media(max-width: 1000px) {
+    .duo {
+        grid-template-columns:1fr
+    }
+
+    .metrics {
+        grid-template-columns: repeat(3,1fr)
+    }
+
+    .duo {
+        gap: 0
+    }
+}
+
+@media(max-width: 500px) {
+    .metrics article,.tiles>div {
+        padding:11px
+    }
+
+    .metrics strong,.tiles strong {
+        font-size: 25px
+    }
+
+    .metrics {
+        grid-template-columns: repeat(2,1fr)
+    }
+
+    .lesson {
+        flex-wrap: wrap
+    }
+
+    .person {
+        gap: 6px
+    }
+}
+
+@media print {
+    header,.sidebar,.pagetop button,button,.filters {
+        display: none
+    }
+
+    .canvas {
+        margin: 0
+    }
+
+    .canvas main {
+        padding: 0
+    }
+
+    body {
+        background: white
+    }
+}
+
+.classGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.classCard {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--gold);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.classCardHead {
+    height: auto;
+    padding: 16px 16px 4px;
+    justify-content: space-between;
+    border: 0;
+}
+
+.classCardHead h3 {
+    font: 500 22px/1.2 Georgia, serif;
+    overflow-wrap: anywhere;
+}
+
+.classCounts {
+    padding: 0 16px 14px;
+    color: var(--gray);
+    font-size: 12px;
+}
+
+.classCard table {
+    table-layout: fixed;
+}
+
+.classCard td {
+    overflow-wrap: anywhere;
+}
+
+.classCard tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.classCard .empty {
+    padding: 12px 16px;
+}
+
+.classActions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Schoolhouse • School management</title>
+        <link rel="icon" href="/static/images/crest.svg">
+        <link rel="stylesheet" href="/static/css/style.css">
+        <link rel="stylesheet" href="/static/css/modules.css">
+        <script type="module" src="/static/js/main.js"></script>
+    </head>
+    <body class="login">
+        <div id="state" hidden>{{data}}</div>
+        <main class="loginFrame">
+            <section class="frontispiece">
+                <div class="wordmark">
+                    <img src="/static/images/crest.svg" alt="">Schoolhouse
+                </div>
+                <div class="inscription">
+                    <span>ACADEMIC ADMINISTRATION</span>
+                    <h1>
+                        The school<br>workspace.
+                    </h1>
+                </div>
+                <img class="campus" src="/static/images/campus.svg" alt="Architectural drawing of a school facade">
+            </section>
+            <section class="entry">
+                <small>ACCOUNT ACCESS</small>
+                <h2 id="loginTitle">Sign in</h2>
+                <p id="loginHelp">Enter your username and password.</p>
+                <form method="post">
+                    <input type="hidden" name="action" id="loginAction" value="login">
+                    <label>
+                        Login name<input name="name" autocomplete="username" required autofocus>
+                    </label>
+                    <label>
+                        Password<input name="password" type="password" autocomplete="current-password" required>
+                    </label>
+                    <button class="primary">Continue →</button>
+                </form>
+                <p><a id="activationLink" href="/?activate=1" hidden>Activate or recover student / teacher account</a></p>
+            </section>
+        </main>
+        <div id="toast" role="status" hidden></div>
+    </body>
+</html>
