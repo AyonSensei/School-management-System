@@ -26,7 +26,9 @@ final class Portal {
                 db.mark(s,db.exam(req(f,"exam")),sub.id(),Integer.parseInt(req(f,"marks")));
             }else{
                 String status=req(f,"status");if(!List.of("P","A").contains(status))throw new IllegalArgumentException("Choose a status.");
-                db.markAttendance(s,LocalDate.parse(req(f,"date")),status.equals("P"));
+                LocalDate day=LocalDate.parse(req(f,"date"));
+                if(day.isAfter(LocalDate.now()))throw new IllegalArgumentException("Attendance cannot be recorded for a future date.");
+                db.markAttendance(s,day,status.equals("P"));
             }
             return;
         }

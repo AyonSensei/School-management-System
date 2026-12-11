@@ -109,7 +109,7 @@ export function catalog() {
 
 export function attendance() {
     const mark = !student ? openForm('Record attendance', 'attendance', kids() + field('Register date', 'date',
-        'date', d.today) + select('Attendance', 'status', [['P', 'Present'], ['A', 'Absent']])) : '';
+        'date', d.today, 'max=' + d.today) + select('Attendance', 'status', [['P', 'Present'], ['A', 'Absent']])) : '';
     $('att').innerHTML = '<div class="bar">' + heading('Daily register') + mark +
         '</div><div class="filters"><label>Date<input id="day" type="date" value="' + esc(d.today) +
         '"></label>' + filters('Class', d.classes) +

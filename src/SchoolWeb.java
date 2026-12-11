@@ -90,7 +90,10 @@ public final class SchoolWeb {
                     x.getResponseHeaders().set("Location","/?page="+URLEncoder.encode(page,StandardCharsets.UTF_8)+(action.equals("login")||action.equals("logout")||action.equals("setup")?"":"&saved=1"));
                     x.sendResponseHeaders(303,-1);return;
                 }
-            } catch(IOException e){throw e;} catch(Exception e){error=Objects.toString(e.getMessage(),"Check the form.");}
+            } catch(IOException e){throw e;}
+            catch(NumberFormatException e){error="Enter a valid number.";}
+            catch(java.time.format.DateTimeParseException e){error="Enter a valid date or time.";}
+            catch(Exception e){error=Objects.toString(e.getMessage(),"Check the form.");}
             Map<String,Object> view=u==null?new HashMap<>():PortalData.snapshot(new Portal(db,u));
             if(u instanceof Admin) view.put("issuedCode",issuedCodes.remove(token));
             view.put("activating", db!=null && (action.equals("activate") || f.containsKey("activate")));
