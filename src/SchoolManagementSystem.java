@@ -193,24 +193,31 @@ public final class SchoolManagementSystem implements Serializable {
         results.removeIf(r -> r.studentId().equals(s.id()) && r.examId().equals(exam.id()) && r.subjectId().equals(subjectId));
         results.add(new Result(s.id(), exam.id(), subjectId, value));
     }
-    static int points(int mark) {
-        if (mark >= 80) return 4;
-        if (mark >= 70) return 3;
-        if (mark >= 60) return 2;
-        if (mark >= 50) return 1;
-        return 0;
-    }
-    static String grade(double mean) {
-        if (mean >= 80) return "A";
-        if (mean >= 70) return "B";
-        if (mean >= 60) return "C";
-        if (mean >= 50) return "D";
+    static String grade(double mark) {
+        if (mark >= 80) return "A+";
+        if (mark >= 70) return "A";
+        if (mark >= 60) return "A-";
+        if (mark >= 50) return "B";
+        if (mark >= 40) return "C";
+        if (mark >= 33) return "D";
         return "F";
+    }
+    static double points(int mark) {
+        return switch (grade(mark)) {
+            case "A+" -> 5.0;
+            case "A"  -> 4.0;
+            case "A-" -> 3.5;
+            case "B"  -> 3.0;
+            case "C"  -> 2.0;
+            case "D"  -> 1.0;
+            default   -> 0.0;
+        };
     }
     String marksheet(Student s, Exam exam) {
         if (!s.classId().equals(exam.classId())) throw new IllegalArgumentException("Exam belongs to another class.");
         StringBuilder out = new StringBuilder("MARKSHEET | " + s.name() + " | " + exam.title() + "\n");
-        int total = 0, earned = 0, count = 0;
+        int total = 0, count = 0;
+        double earned = 0;
         for (String id : exam.subjectIds()) {
             Result mark = results.stream().filter(r -> r.studentId().equals(s.id()) && r.examId().equals(exam.id()) && r.subjectId().equals(id)).findFirst().orElse(null);
             out.append(subject(id).title()).append(" | ");
@@ -221,7 +228,7 @@ public final class SchoolManagementSystem implements Serializable {
             out.append(mark.marks()).append("/100 | ").append(grade(mark.marks())).append('\n');
         }
         if (count != exam.subjectIds().size()) return out + "Incomplete | " + count + "/" + exam.subjectIds().size() + " subjects marked.";
-        return out + String.format(Locale.ROOT, "Total %d/%d | Grade %s | GPA %.2f/4.00", total, count * 100, grade((double) total / count), (double) earned / count);
+        return out + String.format(Locale.ROOT, "Total %d/%d | Grade %s | GPA %.2f/5.00", total, count * 100, grade((double) total / count), earned / count);
     }
     BigDecimal paid(Student s) {
         return payments.stream().filter(p -> p.studentId().equals(s.id())).map(FeePayment::amount).reduce(BigDecimal.ZERO, BigDecimal::add);

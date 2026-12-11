@@ -30,7 +30,7 @@ Use Class & section to add a class. Add subjects and assign teachers under Subje
 
 ## Project decisions
 
-- The illustrative grade scale is A (80–100, 4 points), B (70–79, 3), C (60–69, 2), D (50–59, 1), F (below 50, 0). Overall grade uses the unrounded mean mark. GPA averages the individual subject points. Each subject has equal weight.
+- The grade scale is A+ (80–100, 5 points), A (70–79, 4), A- (60–69, 3.5), B (50–59, 3), C (40–49, 2), D (33–39, 1), F (0–32, 0). Overall grade uses the unrounded mean mark. GPA averages the individual subject points. Each subject has equal weight.
 - An exam takes a snapshot of its class subjects. Missing marks stay pending. A real zero counts as a mark. Entering a mark again updates it.
 - Tuition is a single bill per student. Money supports up to two decimal places. Payments must be positive, and payments above the balance are rejected.
 - A student profile update changes the name. Class membership stays fixed so earlier examinations and attendance keep their original context. Deleting a student also deletes their attendance, marks, tuition and payments. Deleting a teacher clears their assignments and routine slots. The menu asks for DELETE before deleting a profile.
