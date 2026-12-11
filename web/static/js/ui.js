@@ -114,8 +114,10 @@ document.addEventListener('click', ev => {
 document.addEventListener('submit', ev => {
     let b = ev.submitter;
     if (b) {
-        b.disabled = true;
-        b.textContent = 'Saving…';
+        setTimeout(() => {
+            b.disabled = true;
+            b.textContent = 'Saving…';
+        }, 0);
     }
 }
 );

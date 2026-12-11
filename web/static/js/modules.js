@@ -8,6 +8,8 @@ const groupSelect = () => select('Class', 'class', d.classes)
 const panel = (title, content, sub='') => '<section>' + heading(title, sub) + content + '</section>';
 const filters = (label, rows) => '<label>' + esc(label) + '<select id="filter"><option value="">All</option>' +
     rows.map(r => '<option value="' + esc(r[0]) + '">' + esc(r[1]) + '</option>').join('') + '</select></label>';
+const titles = rows => [...new Set(rows.map(r => r[1]))].map(t => [t, t])
+  , taught = id => [...new Set(d.subjects.filter(s => s[3] === id).map(s => s[1]))].join(', ');
 function filtered(fn) {
     $('filter').onchange = fn;
     fn();
@@ -33,13 +35,13 @@ export function directory() {
         openForm('Add ' + kind, 'add' + kind, fields, 'Register ' + kind) +
         '</div><div class="filters"><label>Find ' + kind +
         '<input id="lookup" type="search" placeholder="Name or record ID"></label>' +
-        filters(students ? 'Class' : 'Assigned subject', students ? d.classes : d.subjects) +
+        filters(students ? 'Class' : 'Assigned subject', students ? d.classes : titles(d.subjects)) +
         '</div><div id="rows"></div>';
     function profile(r) {
         let edit = form('rename' + kind, hidden(kind, r[0]) + field('Full name', 'name', 'text', r[1]),
             'Update name');
         let extra = students ? '<p>Class · ' + esc(className(r[2])) + '</p>' : '<p>Subjects · ' +
-            esc(d.subjects.filter(s => s[3] === r[0]).map(s => s[1]).join(', ') || 'No assignments') + '</p>' +
+            esc(taught(r[0]) || 'No assignments') + '</p>' +
             form('contact', hidden('teacher', r[0]) +
             '<label>Contact information<input name="contact" value="' + esc(r[2]) + '"></label>', 'Save contact');
         const codeForm = form('issuecode', hidden('member', r[0]),
@@ -52,10 +54,9 @@ export function directory() {
         $('rows').innerHTML = table(['Name', 'Record ID', students ? 'Class' : 'Subjects',
             students ? 'Username' : 'Contact', ''], list.filter(r => (r[1].toLowerCase().includes(q) ||
             r[0].toLowerCase().includes(q) || (students && r[5].toLowerCase().includes(q))) && (!f ||
-            (students ? r[2] === f : d.subjects.some(s => s[0] === f &&
+            (students ? r[2] === f : d.subjects.some(s => s[1] === f &&
             s[3] === r[0])))).map(r => [person(r[1]), esc(r[0]),
-            students ? esc(className(r[2])) : esc(d.subjects.filter(s => s[3] === r[0]).map(s => s[1]).join(', ') ||
-            'Unassigned'), students ? esc(r[5] || "Awaiting activation") : esc(r[2] || 'Not provided'), btn('View profile',
+            students ? esc(className(r[2])) : esc(taught(r[0]) || 'Unassigned'), students ? esc(r[5] || "Awaiting activation") : esc(r[2] || 'Not provided'), btn('View profile',
             () => profile(r), 'textbtn')]), 'No matching profiles.');
     }
     ;
