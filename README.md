@@ -2,6 +2,11 @@
 
 A local school ERP with a browser portal. The final version is in **src/**. Run one instance at a time. It uses Java 17, ArrayList and local files. All dependencies are part of the JDK.
 
+## Authors
+
+- [Tahsin Ayon (@AyonSensei)](https://github.com/AyonSensei)
+- [@252-15-725-wq](https://github.com/252-15-725-wq)
+
 ## Local storage
 
 The web and password-reset launchers share data/school.dat. Password-reset .bak files are created in the same data folder. On first use the folder is created automatically. An existing school.dat from the old project root is moved into it if there is no current data file.
